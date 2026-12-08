@@ -1,0 +1,48 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class SistemaLocacao {
+  - tipos: Map<Integer, TipoEquipamento>
+  - contratos: Map<Integer, ContratoLocacao>
+  + cadastrarTipo(descricao, diaria)
+  + cadastrarItem(idTipo, patrimonio, avariado)
+  + registrarContrato(cliente, saida, retorno, pedidos)
+  + liberarContrato(numero)
+  + devolverContrato(numero, avarias): BigDecimal
+}
+class TipoEquipamento {
+  - id: int
+  - descricao: String
+  - valorDiaria: BigDecimal
+  - filaDisponibilidade: Deque<ItemEquipamento>
+  + retirarDisponivel(): ItemEquipamento
+  + devolver(item)
+}
+class ItemEquipamento {
+  - patrimonio: String
+  - avariado: boolean
+  + registrarAvaria()
+  + registrarConservado()
+}
+class ContratoLocacao {
+  - numero: int
+  - cliente: String
+  - dataSaida: LocalDate
+  - dataRetorno: LocalDate
+  - necessidades: Map<TipoEquipamento, Integer>
+  - pilhaItens: Deque<ItemEquipamento>
+  - status: Status
+  + adicionarNecessidade(tipo, quantidade)
+  + empilharItem(item)
+  + retirarItemDaPilha(): ItemEquipamento
+  + calcularValor(): BigDecimal
+}
+enum Status { SOLICITADO; LIBERADO }
+
+SistemaLocacao "1" o-- "0..*" TipoEquipamento
+SistemaLocacao "1" o-- "0..*" ContratoLocacao
+TipoEquipamento "1" *-- "0..*" ItemEquipamento
+ContratoLocacao "1" o-- "1..*" TipoEquipamento : necessidades
+ContratoLocacao "1" *-- "0..*" ItemEquipamento : pilha de liberação
+ContratoLocacao --> Status
+@enduml
