@@ -25,4 +25,4 @@ As datas devem ser informadas no formato `dd/MM/yyyy`. A interface escolhida foi
 
 ## Diagrama
 
-O diagrama editável está em [`docs/diagrama-classes.puml`](docs/diagrama-classes.puml).
+O diagrama editável está em [`diagrama-classes-csharp.puml`](diagrama-classes-csharp.puml).
