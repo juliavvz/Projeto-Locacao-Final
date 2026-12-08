@@ -1,6 +1,6 @@
 # Sistema de Locação de Equipamentos
 
-Aplicação console em Java 17 para o controle de tipos de equipamentos, itens patrimoniais, contratos de locação, liberação e devolução.
+Aplicação console em **C#/.NET 8** para o controle de tipos de equipamentos, itens patrimoniais, contratos de locação, liberação e devolução.
 
 ## Regras implementadas
 
@@ -15,15 +15,14 @@ Aplicação console em Java 17 para o controle de tipos de equipamentos, itens p
 
 ## Executar
 
-Requisitos: Java 17+ e Maven 3.8+.
+Requisito: .NET 8 SDK.
 
 ```bash
-mvn clean compile
-mvn exec:java
+dotnet run --project LocacaoEquipamentos.csproj
 ```
 
-As datas devem ser informadas no formato `dd/MM/yyyy`. Para a atividade, a interface escolhida foi console, sem dependências externas.
+As datas devem ser informadas no formato `dd/MM/yyyy`. A interface escolhida foi console, conforme permitido no enunciado.
 
 ## Diagrama
 
-O diagrama editável está em [`docs/diagrama-classes.puml`](docs/diagrama-classes.puml). Ele pode ser renderizado com PlantUML.
+O diagrama editável está em [`docs/diagrama-classes.puml`](docs/diagrama-classes.puml).

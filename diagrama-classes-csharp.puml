@@ -1,0 +1,30 @@
+@startuml
+skinparam classAttributeIconSize 0
+class RentalSystem
+class EquipmentType {
+  Id: int
+  Description: string
+  DailyRate: decimal
+  availability: Queue<EquipmentItem>
+}
+class EquipmentItem {
+  AssetNumber: string
+  IsDamaged: bool
+}
+class RentalContract {
+  Number: int
+  Client: string
+  StartDate: DateTime
+  ReturnDate: DateTime
+  Requirements: Dictionary<EquipmentType,int>
+  ReleasedItems: Stack<EquipmentItem>
+  Status: ContractStatus
+}
+enum ContractStatus { Requested; Released }
+RentalSystem "1" o-- "0..*" EquipmentType
+RentalSystem "1" o-- "0..*" RentalContract
+EquipmentType "1" *-- "0..*" EquipmentItem
+RentalContract "1" o-- "1..*" EquipmentType : requirements
+RentalContract "1" *-- "0..*" EquipmentItem : release stack
+RentalContract --> ContractStatus
+@enduml
